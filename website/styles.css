@@ -1,9 +1,10 @@
 /* ── Fonts ──────────────────────────────────────────────────────────────────
-   The same three faces Konnekt's website and app bundle, at the one weight
-   each is used at: Satoshi Black for display, Excon Medium for titles and
-   eyebrows, Ranade Regular for everything else. Self-hosted so the page makes
-   no third-party request. The family names match design/tokens.json →
-   type.family, which tokens.css turns into --font-display/--font-title/--font-sans. */
+   The faces design/tokens.json names, at the one weight each is used at:
+   Satoshi Black for display, Excon Medium for titles and eyebrows, Schibsted
+   Grotesk Regular for everything else and JetBrains Mono Regular for code.
+   Self-hosted so the page makes no third-party request. The family names match
+   type.family, which tokens.css turns into --font-display/--font-title/
+   --font-sans/--font-mono. */
 @font-face {
   font-family: 'Satoshi';
   font-style: normal;
@@ -21,11 +22,19 @@
 }
 
 @font-face {
-  font-family: 'Ranade';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./assets/fonts/Ranade-Regular.woff2') format('woff2');
+  src: url('./assets/fonts/SchibstedGrotesk-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
 }
 
 /* ── Page vocabulary ────────────────────────────────────────────────────────

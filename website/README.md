@@ -21,7 +21,7 @@ python3 -m http.server -d website
 | `assets/img/lockup.svg` | A copy of `design/brand/lockup-on-dark.svg`, the bar's and the footer's wordmark |
 | `assets/img/konnekt.png` | Konnekt's dashboard, the same shot its own website uses |
 | `assets/img/kommands.png` | Kommands' `//generate` editor with its 3D preview, captured from a dev build |
-| `assets/fonts/` | Satoshi Black, Excon Medium, Ranade Regular as woff2: the faces `type.family` names, self-hosted |
+| `assets/fonts/` | Satoshi Black, Excon Medium, Schibsted Grotesk Regular and JetBrains Mono Regular as woff2: the faces `type.family` names, self-hosted. The last two are OFL, with their licences beside them |
 
 ## How it is styled
 

@@ -122,7 +122,7 @@ The same rules as Konnekt's, so the two lockups sit together:
 
 The lockup file is 1.05 times as tall as its font size, because the mark is
 taller than the wordmark's caps. To set the wordmark at a given font size, size
-the image at 1.05em; the website does.
+the image at 1.05em.
 
 ## Do not
 
@@ -139,8 +139,8 @@ the image at 1.05em; the website does.
 ## Where it is used
 
 - **Website.** The favicons are `app-icon-16.svg` rendered at 16 px and
-  `app-icon.svg` at 32 and 256 px, in `website/assets/img/`. The bar and the
-  footer show `lockup-on-dark.svg`, copied there as `lockup.svg`. Re-copy and
+  `app-icon.svg` at 32 and 256 px, in `website/assets/img/`. The page
+  shows `lockup-on-dark.svg`, copied there as `lockup.svg`. Re-copy and
   re-render them when this folder changes.
 - **The products.** Nothing yet. Konnekt keeps its own mark in its
   `docs/brand/`.

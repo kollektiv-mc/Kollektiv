@@ -44,9 +44,12 @@ hand-edited, and an invariant greps `styles.css` for literal colours. CI runs
 the same clean-diff check, and `scripts/check-copy.sh` checks the page for em
 dashes.
 
+## Where it is published
+
+Cloudflare Pages deploys `main` to <https://kollektiv-adm.pages.dev> and gives
+every other branch a preview. It is configured outside this repo.
+
 ## What is not here
 
-- **A deploy.** Nothing publishes this directory yet; there is no canonical URL
-  in the page for that reason.
 - **A light theme.** The page has no theme switcher, so the generator emits
   dark only.

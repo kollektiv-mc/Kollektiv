@@ -9,5 +9,5 @@ extends: ./base.yml
 
 quality:
   # A ratchet held at today's largest file, lowered as it shrinks, never raised.
-  # maxFileLoc 564: held by website/main.js (564 lines).
-  maxFileLoc: 564
+  # maxFileLoc 204: held by website/gen-tokens.py (204 lines).
+  maxFileLoc: 204

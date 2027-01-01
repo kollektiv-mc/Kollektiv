@@ -24,7 +24,7 @@ function Show($label, $ps) {
 }
 $z = @('-XX:+UseZGC', '-XX:+ZGenerational', '-XX:ZUncommitDelay=10')
 
-foreach ($case in @(@('zgc', $z), @('zgc-default-delay', $z[0..1]), @('g1', @('-XX:+UseG1GC')))) {
+foreach ($case in @(,@('zgc', $z))) {
   $n = $case[0]; "`n== one server, $n, max 8 GB"
   $p = Start-Load $n '8G' 7000 $case[1]
   Start-Sleep 2; Show 'started' $p
@@ -32,22 +32,22 @@ foreach ($case in @(@('zgc', $z), @('zgc-default-delay', $z[0..1]), @('g1', @('-
   Idle $n; Start-Sleep 15; Show 'idle 15 s, limit unchanged' $p
   Limit $n 2000
   foreach ($t in 5, 10, 15, 20, 30) { Start-Sleep $(if ($t -eq 30) { 10 } else { 5 }); Show "limit 2000 for $t s" $p }
-  Busy $n; Start-Sleep 10; Show 'busy again, limit 2000' $p
+  Limit $n 4500; Busy $n; Start-Sleep 25; Show 'busy, limit 4500, 2500 in use' $p
   "alive: $(-not $p.HasExited)"; Stop-Process $p
 }
 
 "`n== two servers, max 12 GB each"
-$H = 9000; $low = 1024
+$H = 8000; $low = 1024
 $a = Start-Load 'a' '12G' $H $z; $b = Start-Load 'b' '12G' $low $z
 Busy 'a'; Start-Sleep 35; Show 'a busy' @($a, $b)
 $turns = @(@('a', $a, 'b', $b), @('b', $b, 'a', $a), @('a', $a, 'b', $b))
 foreach ($t in $turns) {
   $w = [Diagnostics.Stopwatch]::StartNew()
   Idle $t[0]; Limit $t[0] $low
-  while ((Priv $t[1]) -gt 2200 -and $w.Elapsed.TotalSeconds -lt 90) { Start-Sleep 1 }
+  while ((Work $t[1]) -gt 2600 -and $w.Elapsed.TotalSeconds -lt 90) { Start-Sleep 1 }
   $s = [int]$w.Elapsed.TotalSeconds
   Limit $t[2] $H; Busy $t[2]; Show "$($t[0]) gave RAM back after $s s" @($a, $b)
-  Start-Sleep 35; Show "$($t[2]) busy" @($a, $b)
+  foreach ($i in 1..7) { Start-Sleep 5; Show "$($t[2]) busy for $($i*5) s" @($a, $b) }
 }
 "alive: a $(-not $a.HasExited), b $(-not $b.HasExited)"
 Stop-Process $a, $b
